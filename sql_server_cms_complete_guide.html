@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent;font-family:-apple-system,'Segoe UI',system-ui,sans-serif;color:var(--color-text-primary)}
+.bg{background:var(--color-background-tertiary);min-height:100vh;padding-bottom:2rem}
+.hdr{background:linear-gradient(135deg,#001B4A 0%,#003082 60%,#0078D4 100%);padding:1.5rem 1.5rem 1.25rem;border-bottom:2px solid rgba(0,120,212,.35)}
+.hdr h1{color:#fff;font-size:20px;font-weight:500;margin-bottom:.35rem}
+.hdr p{color:rgba(255,255,255,.7);font-size:12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.6rem}
+.bx{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:.3px}
+.nav{background:var(--color-background-secondary);border-bottom:.5px solid var(--color-border-tertiary);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.tab{padding:12px 14px;border:none;background:transparent;cursor:pointer;font-size:12px;white-space:nowrap;border-bottom:2.5px solid transparent;color:var(--color-text-secondary);transition:all .15s;font-family:inherit}
+.tab.on{border-bottom-color:#0078D4;color:#0078D4;font-weight:500}
+.tab:hover:not(.on){color:var(--color-text-primary);background:var(--color-background-primary)}
+.pg{max-width:740px;margin:0 auto;padding:1.5rem}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.card2{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:1rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.25rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1.25rem}
+h2{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem}
+h3{font-size:14px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.6rem}
+p,li{font-size:13px;line-height:1.65;color:var(--color-text-secondary)}
+ul{padding-left:1.2rem}
+li{margin-bottom:.3rem}
+strong{color:var(--color-text-primary);font-weight:500}
+code{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);padding:1px 5px;border-radius:3px;font-family:var(--font-mono);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1.25rem}
+th{background:var(--color-background-secondary);color:var(--color-text-primary);padding:8px 12px;text-align:left;font-weight:500;border:.5px solid var(--color-border-secondary)}
+td{color:var(--color-text-secondary);padding:7px 12px;border:.5px solid var(--color-border-tertiary);vertical-align:top}
+tr:nth-child(even) td{background:var(--color-background-secondary)}
+.ibox{border-left:3px solid;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px;display:flex;gap:.6rem;align-items:flex-start}
+.ibox.info{border-color:#0078D4;background:rgba(0,120,212,.07);color:var(--color-text-primary)}
+.ibox.tip{border-color:#F5A623;background:rgba(245,166,35,.07);color:var(--color-text-primary)}
+.ibox.warn{border-color:#E74C3C;background:rgba(231,76,60,.07);color:var(--color-text-primary)}
+.ibox.ok{border-color:#27AE60;background:rgba(39,174,96,.07);color:var(--color-text-primary)}
+.pre-wrap{background:#0D1117;border:.5px solid #30363D;border-radius:var(--border-radius-md);padding:1rem 1.1rem;overflow-x:auto;margin-bottom:1rem;position:relative}
+.pre-wrap pre{font-family:var(--font-mono);font-size:12px;line-height:1.7;color:#E6EDF3;white-space:pre;tab-size:4}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;background:#161B22;border:.5px solid #30363D;border-bottom:none;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;padding:5px 12px}
+.code-hdr + .pre-wrap{border-radius:0 0 var(--border-radius-md) var(--border-radius-md)}
+.code-lbl{font-size:11px;color:#F5A623;font-weight:500;font-family:var(--font-mono)}
+.code-lang{font-size:10px;color:#8B949E;text-transform:uppercase;letter-spacing:1px}
+.copy-btn{background:transparent;border:.5px solid #30363D;color:#8B949E;padding:2px 8px;border-radius:3px;cursor:pointer;font-size:10px;font-family:inherit;transition:all .2s}
+.copy-btn:hover{background:#161B22;color:#E6EDF3}
+.stpbtn{padding:10px 12px;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;text-align:left;transition:all .15s;font-family:inherit}
+.stpbtn.on{border-color:#0078D4;background:rgba(0,120,212,.05)}
+.stpbtn:hover:not(.on){background:var(--color-background-secondary)}
+.stpnum{font-size:10px;font-weight:500;color:#0078D4;margin-bottom:3px}
+.stplbl{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ssms{background:#1E1E1E;border:1.5px solid #3F3F46;border-radius:var(--border-radius-md);overflow:hidden;font-family:'Segoe UI',sans-serif;margin-bottom:1rem}
+.ssms-title{background:#1B1B1C;padding:4px 10px;display:flex;justify-content:space-between;align-items:center}
+.ssms-menu{background:#2D2D30;padding:3px 10px;display:flex;gap:10px;border-bottom:1px solid #3F3F46}
+.ssms-mi{color:#D4D4D4;font-size:11px;padding:2px 4px;cursor:pointer}
+.ssms-mi.active{background:#094771;color:#fff;border-radius:2px}
+.ssms-body{display:flex;min-height:120px}
+.ssms-panel{background:#252526;border-right:1px solid #3F3F46;padding:4px 0;min-width:170px}
+.ssms-item{padding:3px 10px;color:#C8C8C8;font-size:11px;cursor:pointer}
+.ssms-item.sel{background:#094771;color:#fff}
+.ssms-item.hl{color:#4FC1FF;font-size:10px;padding-left:20px}
+.ssms-content{flex:1;padding:12px;background:#1E1E1E}
+.ctxmenu{background:#2D2D30;border:1px solid #555;border-radius:2px;padding:3px 0;width:230px;box-shadow:2px 2px 8px rgba(0,0,0,.5)}
+.ctx-item{padding:4px 18px;font-size:11px;color:#C8C8C8;cursor:pointer}
+.ctx-item.sel{background:#094771;color:#fff}
+.ctx-item.dim{opacity:.5}
+.schbtn{padding:8px 14px;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;text-align:left;transition:all .15s;font-family:inherit;width:100%}
+.schbtn.on{border-color:#0078D4;background:rgba(0,120,212,.05)}
+.schbtn:hover:not(.on){background:var(--color-background-secondary)}
+.arch-box{border:1.5px solid;border-radius:var(--border-radius-md);padding:.6rem 1.1rem;text-align:center;transition:all .2s;cursor:pointer}
+.arch-box:hover{opacity:.85}
+.scenbtn{padding:.7rem;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;text-align:center;transition:all .15s;font-family:inherit}
+.scenbtn.on{border-color:#0078D4;background:rgba(0,120,212,.05)}
+.scenbtn:hover:not(.on){background:var(--color-background-secondary)}
+.bp-check{display:flex;gap:.5rem;margin-bottom:.5rem;align-items:flex-start}
+.bp-y{color:#27AE60;font-size:13px;flex-shrink:0;margin-top:1px}
+.bp-n{color:#E74C3C;font-size:13px;flex-shrink:0;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="bg">
+<div class="hdr">
+  <div class="badges">
+    <span class="bx" style="background:rgba(0,120,212,.2);color:#4AADFF;border:.5px solid rgba(0,120,212,.4)">SQL Server 2019</span>
+    <span class="bx" style="background:rgba(0,120,212,.2);color:#4AADFF;border:.5px solid rgba(0,120,212,.4)">SQL Server 2022</span>
+    <span class="bx" style="background:rgba(98,100,167,.2);color:#9B9EDD;border:.5px solid rgba(98,100,167,.4)">SQL Server 2025</span>
+    <span class="bx" style="background:rgba(245,166,35,.15);color:#F5A623;border:.5px solid rgba(245,166,35,.3)">SSMS 20/21</span>
+    <span class="bx" style="background:rgba(39,174,96,.15);color:#27AE60;border:.5px solid rgba(39,174,96,.3)">dbatools</span>
+    <span class="bx" style="background:rgba(255,255,255,.08);color:#aaa;border:.5px solid rgba(255,255,255,.15)">Microsoft Learn 2026</span>
+  </div>
+  <h1>Central Management Server (CMS) — SQL Server Complete Guide</h1>
+  <p>From basics to enterprise-scale implementation — sourced from Microsoft Learn documentation</p>
+</div>
+
+<div class="nav" id="nav"></div>
+<div class="pg" id="pg"></div>
+</div>
+
+<script>
+const tabs=[
+  {id:'ov',lbl:'Overview'},
+  {id:'arch',lbl:'Architecture'},
+  {id:'setup',lbl:'Step-by-Step Setup'},
+  {id:'mq',lbl:'Multi-Server Queries'},
+  {id:'sys',lbl:'System Tables'},
+  {id:'scen',lbl:'Real-World Scenarios'},
+  {id:'ps',lbl:'PowerShell'},
+  {id:'bp',lbl:'Best Practices'}
+];
+
+let cur='ov';
+
+// Syntax highlighter
+function hl(code,lang){
+  return code.split('\n').map(line=>{
+    const e=line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    if(lang==='sql'){
+      if(e.trim().startsWith('--')) return `<em style="color:#6A9955">${e}</em>`;
+      return e
+        .replace(/(--[^\n]*)/g,'<em style="color:#6A9955">$1</em>')
+        .replace(/('[^']*')/g,'<span style="color:#CE9178">$1</span>')
+        .replace(/\b(SELECT|FROM|WHERE|JOIN|INNER|LEFT|RIGHT|OUTER|FULL|CROSS|APPLY|ON|USE|GO|INSERT|INTO|UPDATE|DELETE|CREATE|DROP|ALTER|EXEC|EXECUTE|WITH|AS|AND|OR|NOT|IS|IN|NULL|ORDER|BY|GROUP|HAVING|DISTINCT|TOP|SET|DECLARE|BEGIN|END|IF|ELSE|CASE|WHEN|THEN|RETURN|PRINT|ISNULL|COALESCE|CAST|CONVERT|GETDATE|DATEADD|DATEDIFF|COUNT|SUM|MAX|MIN|AVG|UNION|ALL|VALUES|EXISTS|OVER|PARTITION|RANK|ROW_NUMBER|LIKE|BETWEEN|REPLICATE|DATABASEPROPERTYEX|SERVERPROPERTY)\b/g,'<b style="color:#FF7B72">$1</b>')
+        .replace(/\b(\d+(?:\.\d+)?)\b/g,'<span style="color:#B5CEA8">$1</span>')
+        .replace(/(@\w+)/g,'<span style="color:#9CDCFE">$1</span>');
+    }
+    if(lang==='ps'){
+      if(e.trim().startsWith('#')) return `<em style="color:#6A9955">${e}</em>`;
+      return e
+        .replace(/("[^"]*")/g,'<span style="color:#CE9178">$1</span>')
+        .replace(/(\$[\w:-]+)/g,'<span style="color:#9CDCFE">$1</span>')
+        .replace(/\b((Get|Set|Invoke|Install|Connect|New|Remove|Add|Export|Import|Start|Stop|Test|Enable|Disable|Format)-\w+)\b/g,'<b style="color:#4FC1FF">$1</b>')
+        .replace(/\b(foreach|for|if|elseif|else|while|do|switch|function|return|param|begin|process|end|break|continue|throw|try|catch|finally)\b/g,'<b style="color:#C586C0">$1</b>');
+    }
+    return e;
+  }).join('\n');
+}
+
+function codeBlock(code,lang,title){
+  const id='cb'+Math.random().toString(36).slice(2);
+  return `<div class="code-hdr"><span class="code-lbl">${title||''}</span><div style="display:flex;gap:8px;align-items:center"><span class="code-lang">${lang}</span><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('${id}').textContent).then(()=>{this.textContent='✓ Copied';setTimeout(()=>this.textContent='Copy',1800)})">Copy</button></div></div><div class="pre-wrap"><pre id="${id}">${hl(code,lang)}</pre></div>`;
+}
+
+// ─────────── OVERVIEW ───────────
+function renderOv(){
+  return `
+<div class="card" style="background:linear-gradient(135deg,rgba(0,27,74,.08) 0%,var(--color-background-primary) 100%)">
+<h2>What is Central Management Server (CMS)?</h2>
+<p>A <strong>Central Management Server (CMS)</strong> is a designated SQL Server instance that acts as a single hub for storing, organizing, and administering multiple SQL Server instances across your enterprise. Registration data lives in the <code>msdb</code> database — not in the local registry — making it accessible to any DBA who connects to the CMS instance.</p>
+<p style="margin-top:.6rem">Think of it as your team's shared address book for every SQL Server in the organization — with the added superpower of running T-SQL against all registered servers simultaneously.</p>
+</div>
+
+<h2>Key Capabilities</h2>
+<div class="grid2">
+${[
+['Centralized Registration','Register hundreds of SQL instances in one place, organized into logical groups by environment, version, or geography.'],
+['Multi-Server Query Execution','Run a single T-SQL statement against an entire server group simultaneously — results combined into one result grid.'],
+['Policy-Based Management','Apply PBM policies across all servers in a group in one operation — ideal for SOX and PCI-DSS audits.'],
+['Shared Server Inventory','Any DBA connecting to CMS automatically sees the full server list — no manual SSMS registrations per machine.'],
+['Log File Viewing','View SQL Server error logs from multiple managed instances directly through SSMS.'],
+['Hierarchical Grouping','Create nested sub-groups: Production → North America → SQL2022 for fine-grained targeting.']
+].map(([t,d])=>`<div class="card2"><strong style="color:#0078D4;font-size:13px;display:block;margin-bottom:.4rem">${t}</strong><p>${d}</p></div>`).join('')}
+</div>
+
+<h2>CMS vs Local Server Groups</h2>
+<table>
+<tr><th>Feature</th><th>Local Server Groups</th><th>Central Management Server</th></tr>
+${[
+['Storage Location','Local file system (XML)','msdb database on CMS instance'],
+['Shared Across DBAs','No — per machine only','Yes — all DBAs see same list'],
+['Authentication','Windows + SQL Auth','Windows Auth (+ Entra for SQL 2022+)'],
+['Included in msdb Backup','No','Yes — restored with msdb'],
+['Policy-Based Management','No','Yes'],
+['Server Versions Supported','Any','SQL 2008+ as CMS host; SQL 2005+ as managed'],
+['High Availability','Manual','CMS on AG = auto-failover protection'],
+].map(([f,l,c])=>`<tr><td><strong>${f}</strong></td><td>${l}</td><td style="color:#27AE60"><strong>${c}</strong></td></tr>`).join('')}
+</table>
+
+<h2>Version Support Matrix</h2>
+<div class="grid3">
+${[
+['SQL Server 2025','CMS host + managed','#27AE60'],
+['SQL Server 2022','CMS host + managed + Entra auth','#27AE60'],
+['SQL Server 2019','CMS host + managed','#27AE60'],
+['SQL Server 2017','CMS host + managed','#27AE60'],
+['SQL Server 2016','CMS host + managed','#27AE60'],
+['SQL Server 2008 R2','CMS host (min req.)','#F5A623'],
+['SQL Server 2005','Managed only, not CMS host','#FF6B35'],
+['Azure SQL MI','Supported via SSMS/ADS','#27AE60'],
+].map(([v,s,c])=>`<div class="card2" style="border-left:3px solid ${c}"><strong style="font-size:12px;display:block;margin-bottom:2px">${v}</strong><span style="font-size:11px;color:${c}">${s}</span></div>`).join('')}
+</div>
+`;
+}
+
+// ─────────── ARCHITECTURE ───────────
+let archGrp=null;
+const grps=[
+  {id:'prod',lbl:'Production',c:'#E74C3C',svrs:['SQL-PROD-01','SQL-PROD-02','SQL-PROD-03']},
+  {id:'dev',lbl:'Development',c:'#0078D4',svrs:['SQL-DEV-01','SQL-DEV-02']},
+  {id:'qa',lbl:'Test / QA',c:'#F5A623',svrs:['SQL-TEST-01','SQL-TEST-02']},
+  {id:'dr',lbl:'DR / Standby',c:'#27AE60',svrs:['SQL-DR-01','SQL-DR-02']},
+];
+
+function renderArch(){
+  const g=archGrp;
+  const grp=g?grps.find(x=>x.id===g):null;
+  return `
+<div class="card">
+  <h2>CMS Topology — Interactive Diagram</h2>
+  <p style="margin-bottom:1rem">Click a server group to reveal its managed instances.</p>
+  <div style="text-align:center">
+    <div style="display:inline-block;padding:.6rem 1.8rem;border:1.5px solid rgba(255,255,255,.3);border-radius:var(--border-radius-md);background:rgba(0,120,212,.15);color:#0078D4;font-size:13px;font-weight:500;margin-bottom:.6rem">Laptop — SSMS / Azure Data Studio</div>
+    <div style="color:var(--color-text-secondary);font-size:18px;margin:.25rem 0">↓</div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:.25rem">Windows / Entra Authentication</div>
+    <div style="color:var(--color-text-secondary);font-size:18px;margin-bottom:.5rem">↓</div>
+    <div style="display:inline-block;padding:.8rem 2.5rem;border:2px solid #0078D4;border-radius:var(--border-radius-md);background:rgba(0,120,212,.1);margin-bottom:.8rem">
+      <div style="color:#0078D4;font-size:14px;font-weight:500">Central Management Server</div>
+      <div style="color:var(--color-text-secondary);font-size:11px;margin-top:3px">SQL-CMS-01 — any edition, SQL 2008+</div>
+      <div style="color:var(--color-text-secondary);font-size:11px">msdb → sysmanagement_shared_*</div>
+    </div>
+    <div style="color:var(--color-text-secondary);font-size:18px;margin-bottom:.6rem">↓</div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:.8rem">
+      ${grps.map(g=>`<div class="arch-box" style="border-color:${archGrp===g.id?g.c:'var(--color-border-secondary)'};background:${archGrp===g.id?g.c+'22':'var(--color-background-secondary)'};cursor:pointer;min-width:120px" onclick="archGrp='${archGrp===g.id?'null':g.id}';renderPage()"><div style="color:${g.c};font-weight:500;font-size:13px">${g.lbl}</div><div style="font-size:11px;color:var(--color-text-secondary)">${g.svrs.length} servers</div></div>`).join('')}
+    </div>
+    ${grp?`<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:.8rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:.5px dashed ${grp.c}">${grp.svrs.map(s=>`<div style="padding:.4rem .9rem;border:.5px solid ${grp.c}55;border-radius:var(--border-radius-md);font-size:12px;font-family:var(--font-mono);color:var(--color-text-primary)">${s}</div>`).join('')}</div>`:''}
+  </div>
+</div>
+
+<h2 style="margin-top:1rem">Architecture Components</h2>
+<div class="grid2">
+${[
+['CMS Host Server','#0078D4',['Any SQL Server instance (≥ 2008)','Any edition — Express works too','Stores all registrations in msdb','Should NOT be in its own managed group','Highly available via Always On AG recommended']],
+['msdb Database','#F5A623',['sysmanagement_shared_server_groups_internal','sysmanagement_shared_registered_servers_internal','Role: ServerGroupAdministratorRole (write)','Role: ServerGroupReaderRole (read-only)','Backed up with standard msdb backup jobs']],
+['Server Groups','#27AE60',['Logical containers for managed instances','Supports nested sub-groups','Common schemes: Env / Version / Location','Policy applied at the group level','SSMS enforces: CMS cannot join its own group']],
+['Managed Instances','#E74C3C',['SQL Server 2005+ can be managed','Windows Auth required for CMS connections','SQL Auth supported in Local Server Groups only','Spans on-premises + cloud (AWS RDS, Azure SQL)','Connection metadata stored in msdb']]
+].map(([t,c,pts])=>`<div class="card2" style="border-top:3px solid ${c}"><strong style="color:${c};display:block;margin-bottom:.6rem">${t}</strong><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}
+</div>
+
+<h2>Data Flow — Multi-Server Query Execution</h2>
+<div class="card2">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+${[
+['1','Right-click group in SSMS'],
+['→',''],
+['2','Select "New Query"'],
+['→',''],
+['3','CMS opens connection to every server in group'],
+['→',''],
+['4','T-SQL executes in parallel on each'],
+['→',''],
+['5','Results merged — server_name column prepended'],
+].map(([n,l])=>n==='→'?`<div style="color:var(--color-text-secondary);font-size:16px">→</div>`:`<div style="flex:1;min-width:90px;background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.6rem .5rem;text-align:center"><div style="color:#0078D4;font-size:10px;font-weight:500;margin-bottom:3px">STEP ${n}</div><div style="font-size:11px;color:var(--color-text-secondary)">${l}</div></div>`).join('')}
+</div>
+</div>
+`;
+}
+
+// ─────────── SETUP ───────────
+let step=0;
+const stepDefs=[
+  {n:1,t:'Open Registered Servers',d:'In SSMS: View → Registered Servers or Ctrl+Alt+G'},
+  {n:2,t:'Register CMS Host Server',d:'Right-click Central Management Servers → Register Central Management Server...'},
+  {n:3,t:'Create Server Groups',d:'Right-click CMS → New Server Group — plan your hierarchy first'},
+  {n:4,t:'Add Managed Servers',d:'Right-click server group → New Server Registration'},
+  {n:5,t:'Verify and Test',d:'Right-click group → New Query → run a multi-server query'},
+];
+
+function renderSetup(){
+  const s=step;
+  const stepContent=[
+    // Step 0: Open Registered Servers
+    `<div class="ibox info"><span>ℹ️</span><div>In SSMS navigate to <strong>View → Registered Servers</strong> or press <strong>Ctrl + Alt + G</strong>. The Registered Servers panel opens in the left sidebar.</div></div>
+<div class="ssms">
+  <div class="ssms-title"><span style="color:#C8C8C8;font-size:11px">Microsoft SQL Server Management Studio</span><span style="color:#888;font-size:12px">— □ ✕</span></div>
+  <div class="ssms-menu"><span class="ssms-mi">File</span><span class="ssms-mi">Edit</span><span class="ssms-mi active">View ✓</span><span class="ssms-mi">Query</span><span class="ssms-mi">Tools</span><span class="ssms-mi">Help</span></div>
+  <div class="ssms-body">
+    <div style="background:#252526;width:200px;padding:4px 0;border-right:1px solid #3F3F46">
+      <div style="padding:3px 8px;background:#094771;color:#fff;font-size:10px">Object Explorer</div>
+      <div style="padding:3px 8px;background:#094771;color:#fff;font-size:10px;margin-top:2px;border-left:3px solid #4FC1FF">Registered Servers ← opens here</div>
+      <div style="padding:3px 8px;color:#888;font-size:10px">Template Explorer</div>
+      <div style="padding:3px 8px;color:#888;font-size:10px">Object Explorer Details</div>
+    </div>
+    <div style="flex:1;background:#1E1E1E;padding:10px">
+      <div style="color:#9B9B9B;font-size:11px">The panel shows <strong style="color:#4FC1FF">Database Engine</strong> with two nodes:</div>
+      <div style="margin-top:6px;padding:8px;background:#252526;border-radius:4px;font-size:11px">
+        <div style="color:#C8C8C8">▶ Database Engine</div>
+        <div style="padding-left:16px;color:#C8C8C8;margin-top:3px">📁 Local Server Groups</div>
+        <div style="padding-left:16px;color:#4FC1FF;margin-top:3px">📋 Central Management Servers ← target</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ibox tip"><span>💡</span><div><strong>Pro tip:</strong> SSMS 20+ uses Ctrl+Alt+G shortcut. In SSMS 21, the Registered Servers pane is accessible the same way. The shortcut has not changed since SQL Server 2008.</div></div>`,
+
+    // Step 1: Register CMS
+    `<div class="ibox warn"><span>⚠️</span><div><strong>Requirement:</strong> The SQL Server instance you designate as CMS must be <strong>SQL Server 2008 or later</strong>. SQL 2005 and earlier cannot be a CMS host. The CMS server must NOT be registered inside any group it manages — SSMS enforces this.</div></div>
+<div class="ssms">
+  <div class="ssms-title"><span style="color:#C8C8C8;font-size:11px">Registered Servers</span></div>
+  <div class="ssms-body">
+    <div class="ssms-panel">
+      <div class="ssms-item">▶ Database Engine</div>
+      <div class="ssms-item" style="padding-left:18px">📁 Local Server Groups</div>
+      <div class="ssms-item sel" style="padding-left:18px">📋 Central Management Servers</div>
+      <div class="ssms-item hl">→ Right-click here</div>
+    </div>
+    <div style="flex:1;background:#1E1E1E;padding:10px;position:relative">
+      <div class="ctxmenu" style="position:absolute;top:8px;left:8px">
+        <div class="ctx-item sel">Register Central Management Server...</div>
+        <div class="ctx-item">New Server Group...</div>
+        <div class="ctx-item">New Query</div>
+        <div class="ctx-item dim">Tasks</div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 style="margin-top:.75rem">Registration Dialog — Field Reference</h3>
+<table>
+<tr><th>Field</th><th>What to Enter</th><th>Notes</th></tr>
+${[
+['Server name','SQL-CMS-01.corp.domain.com','Use FQDN. Named instance: SERVER\\INSTANCE'],
+['Authentication','Windows Authentication (recommended)','Windows auth required. SQL auth not recommended for CMS'],
+['Entra auth (SQL 2022+)','Microsoft Entra ID','Available when SQL 2022 instance has Entra configured'],
+['Encryption','Mandatory (default)','Strict for SQL 2022+ with Force Strict Encryption'],
+['Trust server cert','Unchecked (recommended)','Leave unchecked — use properly issued TLS certificates'],
+].map(([f,v,n])=>`<tr><td><code>${f}</code></td><td style="color:#27AE60"><strong>${v}</strong></td><td>${n}</td></tr>`).join('')}
+</table>
+<div class="ibox tip"><span>💡</span><div><strong>SQL Server 2022 & 2025:</strong> Microsoft Entra ID (formerly Azure AD) is now a supported authentication option for CMS connections, in addition to Windows Authentication.</div></div>`,
+
+    // Step 2: Server Groups
+    `<div class="ibox info"><span>ℹ️</span><div>After registering the CMS, right-click the CMS server name → <strong>New Server Group...</strong>. Plan your group hierarchy before creating groups — restructuring later requires moving servers manually.</div></div>
+<h3>Recommended Group Hierarchy Patterns</h3>
+<div class="grid2">
+${[
+['By Environment (most common)','#0078D4',['CMS Root','  Production','  Development','  Test / QA','  Staging','  DR / Standby']],
+['By SQL Version','#F5A623',['CMS Root','  SQL Server 2025','  SQL Server 2022','  SQL Server 2019','  SQL Server 2017','  SQL Server 2016']],
+['By Geography (multi-DC)','#27AE60',['CMS Root','  North America','    US-East','    US-West','  Europe','    UK / Germany']],
+['By Application','#E74C3C',['CMS Root','  ERP Systems','  CRM Systems','  Data Warehouse','  Reporting','  Shared Services']]
+].map(([t,c,lines])=>`<div class="card2" style="border-top:3px solid ${c}"><strong style="color:${c};display:block;margin-bottom:.6rem">${t}</strong><pre style="font-size:11px;color:var(--color-text-secondary);background:transparent;font-family:var(--font-mono);white-space:pre;line-height:1.6">${lines.join('\n')}</pre></div>`).join('')}
+</div>
+<div class="ibox tip"><span>💡</span><div><strong>Best practice:</strong> Combine patterns for maximum flexibility. Example: <code>Production → SQL-2022 → US-East</code>. This lets you query all production instances, all SQL 2022 instances, or all US-East prod instances independently.</div></div>`,
+
+    // Step 3: Add Servers
+    `<div class="ibox info"><span>ℹ️</span><div>Right-click the target server group → <strong>New Server Registration...</strong>. For bulk imports of hundreds of servers, use the T-SQL approach below.</div></div>
+<h3>Server Registration Field Guide</h3>
+<table>
+<tr><th>Field</th><th>What to Enter</th><th>Notes</th></tr>
+${[
+['Server name','SQL-PROD-01.corp.domain.com','FQDN recommended. Named instance: SERVER\\INST'],
+['Registered server name','PROD-SQL-01 (friendly alias)','Shown in SSMS tree — use a meaningful name'],
+['Description','ERP Primary · SQL 2022 · AG Node 1','Include role, version, and owner notes'],
+['Encryption','Mandatory / Strict','Strict for SQL 2022+ with strict encryption enabled'],
+['Server group','Select appropriate group','Can drag-and-drop to move later in SSMS'],
+].map(([f,v,n])=>`<tr><td><code>${f}</code></td><td style="color:#27AE60">${v}</td><td>${n}</td></tr>`).join('')}
+</table>
+${codeBlock(`-- Bulk-register servers via T-SQL on the CMS server
+USE msdb;
+GO
+
+-- Step 1: Create a server group
+INSERT INTO dbo.sysmanagement_shared_server_groups_internal
+    (parent_id, server_type, name, description, is_system_object)
+SELECT sg.server_group_id, 0,
+    'Production-SQL2022', 'All SQL 2022 Production Instances', 0
+FROM dbo.sysmanagement_shared_server_groups_internal sg
+WHERE sg.name = 'DatabaseEngineServerGroup'
+  AND sg.is_system_object = 1;
+GO
+
+-- Step 2: Register a server into that group
+INSERT INTO dbo.sysmanagement_shared_registered_servers_internal
+    (server_group_id, server_name, name, description, server_type)
+SELECT sg.server_group_id,
+    'SQL-PROD-01.corp.domain.com',   -- FQDN
+    'PROD-SQL-01',                   -- Friendly name
+    'Production ERP Primary Node',   -- Description
+    0                                -- 0 = Database Engine
+FROM dbo.sysmanagement_shared_server_groups_internal sg
+WHERE sg.name = 'Production-SQL2022';
+GO`,'sql','Bulk-Register via T-SQL (run on CMS server)')}`,
+
+    // Step 4: Verify
+    `<div class="ibox ok"><span>✅</span><div>Once servers are registered, test by right-clicking a group → <strong>New Query</strong> and running the queries below. The SSMS status bar shows <code>Connected. (4/4)</code> — active/total connections.</div></div>
+${codeBlock(`-- Verify: List all registered servers and their groups
+USE msdb;
+GO
+SELECT
+    g.name                  AS [Server Group],
+    s.name                  AS [Registered Name],
+    s.server_name           AS [Server FQDN / Connection],
+    s.description           AS [Description]
+FROM dbo.sysmanagement_shared_server_groups_internal g
+INNER JOIN dbo.sysmanagement_shared_registered_servers_internal s
+    ON g.server_group_id = s.server_group_id
+WHERE g.is_system_object = 0
+ORDER BY g.name, s.name;
+GO`,'sql','Step 1 — Verify CMS Registrations')}
+${codeBlock(`-- Multi-server test query (run from group right-click → New Query)
+-- Results automatically include server_name column from each server
+SELECT
+    @@SERVERNAME                       AS [Server Name],
+    SERVERPROPERTY('ProductVersion')   AS [Version],
+    SERVERPROPERTY('Edition')          AS [Edition],
+    SERVERPROPERTY('ProductLevel')     AS [SP / CU Level],
+    GETDATE()                          AS [Server DateTime],
+    SUSER_NAME()                       AS [Login Used]
+GO`,'sql','Step 2 — Multi-Server Verification Query')}
+<div class="card2">
+<h3>Expected Results Grid</h3>
+<table style="margin-bottom:0">
+<tr><th>server_name</th><th>Server Name</th><th>Version</th><th>Edition</th></tr>
+<tr><td><code style="color:#0078D4">SQL-PROD-01</code></td><td>SQL-PROD-01</td><td>16.0.4145.4</td><td>Enterprise Edition</td></tr>
+<tr><td><code style="color:#0078D4">SQL-PROD-02</code></td><td>SQL-PROD-02</td><td>16.0.4145.4</td><td>Enterprise Edition</td></tr>
+<tr><td><code style="color:#0078D4">SQL-PROD-03</code></td><td>SQL-PROD-03</td><td>16.0.4145.4</td><td>Standard Edition</td></tr>
+</table>
+<p style="margin-top:.5rem;font-size:11px">The <code>server_name</code> column is auto-prepended by SSMS multiserver results — no need to add <code>@@SERVERNAME</code></p>
+</div>`,
+  ];
+
+  return `
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
+${stepDefs.map((s,i)=>`<button class="stpbtn ${step===i?'on':''}" style="flex:1;min-width:130px" onclick="step=${i};renderPage()"><div class="stpnum">STEP ${s.n}</div><div class="stplbl">${s.t}</div></button>`).join('')}
+</div>
+<div class="card">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
+<div style="background:#0078D4;color:#fff;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0">${stepDefs[s].n}</div>
+<div><div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">${stepDefs[s].t}</div><div style="font-size:12px;color:var(--color-text-secondary)">${stepDefs[s].d}</div></div>
+</div>
+${stepContent[s]}
+</div>`;
+}
+
+// ─────────── MULTI-SERVER QUERIES ───────────
+function renderMq(){
+  const queries=[
+    ['Fleet Version Inventory','sql',`-- Runs on all servers in selected CMS group simultaneously
+SELECT
+    @@SERVERNAME                                        AS [Server],
+    SERVERPROPERTY('ProductVersion')                   AS [Version],
+    SERVERPROPERTY('ProductLevel')                     AS [SP/CU Level],
+    SERVERPROPERTY('ProductUpdateLevel')               AS [CU],
+    SERVERPROPERTY('Edition')                          AS [Edition],
+    SERVERPROPERTY('IsHadrEnabled')                    AS [AG Enabled],
+    SERVERPROPERTY('Collation')                        AS [Collation],
+    (SELECT COUNT(*) FROM sys.databases
+     WHERE state_desc = 'ONLINE')                      AS [Online DBs]
+GO`],
+    ['Last Full Backup Status','sql',`-- Identify databases with missing or stale backups
+SELECT
+    @@SERVERNAME                                       AS [Server],
+    d.name                                             AS [Database],
+    d.recovery_model_desc                             AS [Recovery Model],
+    ISNULL(CONVERT(VARCHAR(20),MAX(b.backup_finish_date),120),
+           'NEVER BACKED UP!')                         AS [Last Full Backup],
+    DATEDIFF(HOUR,MAX(b.backup_finish_date),GETDATE()) AS [Hours Since Backup],
+    CASE
+        WHEN MAX(b.backup_finish_date) IS NULL         THEN 'CRITICAL - No backup'
+        WHEN DATEDIFF(HOUR,MAX(b.backup_finish_date),GETDATE()) > 48 THEN 'CRITICAL'
+        WHEN DATEDIFF(HOUR,MAX(b.backup_finish_date),GETDATE()) > 24 THEN 'WARNING'
+        ELSE 'OK'
+    END                                                AS [Backup Status]
+FROM sys.databases d
+LEFT JOIN msdb.dbo.backupset b
+    ON b.database_name = d.name AND b.type = 'D'
+WHERE d.name NOT IN ('tempdb')
+  AND d.state_desc = 'ONLINE'
+GROUP BY d.name, d.recovery_model_desc
+ORDER BY MAX(b.backup_finish_date) ASC;
+GO`],
+    ['SQL Agent Job Failures — Last 24h','sql',`-- Find failed jobs across the entire fleet in last 24 hours
+SELECT
+    @@SERVERNAME                AS [Server],
+    j.name                      AS [Job Name],
+    jh.step_name               AS [Failed Step],
+    msdb.dbo.agent_datetime(jh.run_date, jh.run_time) AS [Run DateTime],
+    jh.message                 AS [Error Message]
+FROM msdb.dbo.sysjobs j
+INNER JOIN msdb.dbo.sysjobhistory jh
+    ON j.job_id = jh.job_id
+WHERE jh.run_status = 0          -- 0 = Failed
+  AND jh.step_id <> 0           -- Exclude job-level outcome rows
+  AND msdb.dbo.agent_datetime(jh.run_date, jh.run_time)
+      > DATEADD(HOUR, -24, GETDATE())
+ORDER BY [Run DateTime] DESC;
+GO`],
+    ['Always On AG Health','sql',`-- Check AG synchronization state across all AG hosts
+SELECT
+    @@SERVERNAME                           AS [SQL Instance],
+    ag.name                                AS [AG Name],
+    ags.primary_replica                    AS [Current Primary],
+    ar.replica_server_name                 AS [This Replica],
+    ar.availability_mode_desc             AS [Sync Mode],
+    ars.role_desc                          AS [Role],
+    ars.operational_state_desc            AS [Operational State],
+    ars.connected_state_desc              AS [Connected],
+    ars.synchronization_health_desc       AS [Sync Health]
+FROM sys.availability_groups ag
+JOIN sys.dm_hadr_availability_group_states ags
+    ON ag.group_id = ags.group_id
+JOIN sys.availability_replicas ar
+    ON ag.group_id = ar.group_id
+JOIN sys.dm_hadr_availability_replica_states ars
+    ON ar.replica_id = ars.replica_id
+ORDER BY ag.name, ars.role_desc;
+GO`],
+  ];
+
+  return `
+<div class="ibox info"><span>ℹ️</span><div>In SSMS: right-click any CMS server group → <strong>New Query</strong>. The status bar shows <code>Connected. (4/4)</code>. Configure merge options: <strong>Tools → Options → Query Results → SQL Server → Multiserver Results</strong>.</div></div>
+<h2>Multiserver Results Options</h2>
+<table>
+<tr><th>Option</th><th>Default</th><th>Effect</th></tr>
+<tr><td>Add server name to results</td><td>True</td><td>Prepends a server_name column to every result row — almost always leave ON</td></tr>
+<tr><td>Add login name to results</td><td>False</td><td>Also shows which login connected to each server</td></tr>
+<tr><td>Merge results</td><td>True</td><td>Combines all server results into one grid. False = separate tabs per server</td></tr>
+</table>
+${queries.map(([t,lang,q])=>codeBlock(q,lang,t)).join('')}`;
+}
+
+// ─────────── SYSTEM TABLES ───────────
+function renderSys(){
+  return `
+<h2>CMS System Tables in msdb</h2>
+<div class="grid2">
+${[
+['sysmanagement_shared_server_groups_internal','📁','#0078D4',[
+  ['server_group_id','PK — unique group ID'],
+  ['parent_id','FK to parent group (NULL = root)'],
+  ['name','Group display name'],
+  ['description','Group description'],
+  ['is_system_object','1 = root (DatabaseEngineServerGroup)'],
+  ['server_type','0 = DB Engine, 1 = AS, 2 = RS'],
+]],
+['sysmanagement_shared_registered_servers_internal','🖥️','#F5A623',[
+  ['server_id','PK — unique server ID'],
+  ['server_group_id','FK to parent group'],
+  ['server_name','FQDN/connection string (used for connecting)'],
+  ['name','Friendly display name in SSMS tree'],
+  ['description','Notes / owner info'],
+  ['server_type','0 = DB Engine'],
+]],
+].map(([t,ic,c,cols])=>`<div class="card2" style="border-top:3px solid ${c}"><strong style="color:${c};font-size:12px;font-family:var(--font-mono);display:block;margin-bottom:.6rem">${ic} ${t}</strong><div style="display:grid;gap:3px">${cols.map(([col,d])=>`<div style="display:flex;gap:6px;font-size:11px"><code style="color:${c};min-width:100px;flex-shrink:0">${col}</code><span style="color:var(--color-text-secondary)">${d}</span></div>`).join('')}</div></div>`).join('')}
+</div>
+
+${codeBlock(`-- Complete CMS inventory with full group path (recursive CTE)
+-- Run ON the CMS server
+USE msdb;
+GO
+
+WITH GroupHierarchy AS (
+    SELECT server_group_id, parent_id, name,
+           CAST(name AS NVARCHAR(MAX)) AS [Path], 0 AS [Depth]
+    FROM dbo.sysmanagement_shared_server_groups_internal
+    WHERE is_system_object = 1
+
+    UNION ALL
+
+    SELECT g.server_group_id, g.parent_id, g.name,
+           CAST(gh.[Path] + ' > ' + g.name AS NVARCHAR(MAX)), gh.[Depth]+1
+    FROM dbo.sysmanagement_shared_server_groups_internal g
+    INNER JOIN GroupHierarchy gh ON g.parent_id = gh.server_group_id
+    WHERE g.is_system_object = 0
+)
+SELECT
+    REPLICATE('  ', gh.[Depth]) + s.name   AS [Display Name],
+    gh.[Path]                              AS [Group Path],
+    s.server_name                          AS [Connection String],
+    s.description                          AS [Description]
+FROM GroupHierarchy gh
+INNER JOIN dbo.sysmanagement_shared_registered_servers_internal s
+    ON gh.server_group_id = s.server_group_id
+ORDER BY gh.[Path], s.name;
+GO`,'sql','Complete CMS Inventory Report (Recursive)')}
+
+${codeBlock(`-- Use supported stored procedures to manage CMS (recommended)
+USE msdb;
+GO
+
+-- Add a server group
+EXEC dbo.sp_sysmanagement_add_shared_server_group
+    @parent_id   = NULL,           -- NULL = root; or provide group_id
+    @name        = N'Production',
+    @description = N'All Production SQL Server Instances',
+    @server_type = 0;              -- 0 = Database Engine
+
+-- Register a server into the group
+DECLARE @gid INT;
+SELECT @gid = server_group_id
+FROM dbo.sysmanagement_shared_server_groups_internal
+WHERE name = 'Production' AND is_system_object = 0;
+
+EXEC dbo.sp_sysmanagement_add_shared_registered_server
+    @server_group_id = @gid,
+    @server_name     = N'SQL-PROD-01.corp.domain.com',
+    @name            = N'PROD-SQL-01',
+    @description     = N'ERP Primary · AG Node · SQL 2022';
+
+-- Remove a server
+EXEC dbo.sp_sysmanagement_delete_shared_registered_server
+    @server_id = 5;   -- from sysmanagement_shared_registered_servers_internal
+GO`,'sql','Manage CMS via Stored Procedures')}`;
+}
+
+// ─────────── SCENARIOS ───────────
+let scen=0;
+const scens=[
+  {icon:'🏦',title:'SOX Compliance Audit',ctx:'Financial firm — quarterly audit of 47 production SQL servers',prob:'Auditors need proof that TDE is enabled on all databases with financial/PII data across all production instances.',
+q:`-- SOX Audit: TDE encryption status across all prod servers
+SELECT
+    @@SERVERNAME                          AS [Server],
+    d.name                                AS [Database],
+    d.is_encrypted                        AS [TDE Enabled],
+    dek.encryption_state_desc            AS [Encryption State],
+    c.name                                AS [Certificate Name],
+    c.expiry_date                         AS [Cert Expiry],
+    CASE
+        WHEN d.is_encrypted = 1           THEN 'Compliant'
+        WHEN d.name IN ('master','tempdb','msdb','model')
+                                          THEN 'System DB - OK'
+        ELSE 'NON-COMPLIANT - TDE required!'
+    END                                   AS [SOX Status]
+FROM sys.databases d
+LEFT JOIN sys.dm_database_encryption_keys dek
+    ON d.database_id = dek.database_id
+LEFT JOIN sys.certificates c
+    ON dek.encryptor_thumbprint = c.thumbprint
+WHERE d.name NOT IN ('master','tempdb','msdb','model')
+ORDER BY [SOX Status] DESC, d.name;`,
+out:'Single result from all 47 servers. Export to Excel for the audit package. NON-COMPLIANT rows are immediate action items.'},
+
+  {icon:'⚡',title:'Emergency CU Patching',ctx:'Critical CVE — patch all 60 SQL servers within 48 hours',prob:'Identify which servers are NOT on the current CU level (16.0.4145.4 for SQL 2022) to prioritize the patching order.',
+q:`-- Pre-patch inventory: identify un-patched servers
+SELECT
+    @@SERVERNAME                                      AS [Server],
+    SERVERPROPERTY('ProductVersion')                 AS [Current Version],
+    SERVERPROPERTY('ProductLevel')                   AS [Patch Level],
+    SERVERPROPERTY('ProductUpdateLevel')             AS [CU],
+    SERVERPROPERTY('Edition')                        AS [Edition],
+    CASE
+        WHEN CAST(SERVERPROPERTY('ProductVersion')
+             AS VARCHAR(20)) >= '16.0.4145.4'        THEN 'Already patched'
+        WHEN CAST(SERVERPROPERTY('ProductVersion')
+             AS VARCHAR(20)) LIKE '16.0%'            THEN 'NEEDS PATCH - SQL 2022'
+        WHEN CAST(SERVERPROPERTY('ProductVersion')
+             AS VARCHAR(20)) LIKE '15.0%'            THEN 'SQL 2019 - check separately'
+        ELSE 'Other version'
+    END                                              AS [Patch Status]
+GO`,
+out:'Fleet-wide patch status in seconds. Sort by NON-PATCHED to build the patching priority list.'},
+
+  {icon:'🔐',title:'PCI-DSS Security Audit',ctx:'PCI-DSS requirement — SA account must be disabled on all servers in scope',prob:'Verify the sa account is disabled on all SQL Server instances in the PCI cardholder data environment.',
+q:`-- PCI-DSS: SA account status across all servers
+SELECT
+    @@SERVERNAME            AS [Server],
+    name                    AS [Login Name],
+    is_disabled             AS [Is Disabled],
+    CASE is_disabled
+        WHEN 1 THEN 'Compliant - disabled'
+        WHEN 0 THEN 'PCI VIOLATION - SA is ENABLED!'
+    END                     AS [PCI Status],
+    create_date             AS [Created],
+    modify_date             AS [Last Modified]
+FROM sys.server_principals
+WHERE principal_id = 1    -- sa always has principal_id = 1
+   OR name IN ('sa','SA');`,
+out:'Any SA accounts showing as ENABLED across the fleet are immediate PCI violations requiring remediation before the next audit window.'},
+
+  {icon:'📊',title:'AG Cluster Health Check',ctx:'Banking client — 12 Always On AG clusters across 36 SQL instances',prob:'During a maintenance window, quickly verify AG synchronization health across all clusters before taking offline.',
+q:`-- Always On AG health across all AG replica hosts
+SELECT
+    @@SERVERNAME                           AS [SQL Instance],
+    ag.name                                AS [AG Name],
+    ags.primary_replica                    AS [Primary Replica],
+    ar.replica_server_name                 AS [This Replica],
+    ar.availability_mode_desc             AS [Sync Mode],
+    ars.role_desc                          AS [Role],
+    ars.synchronization_health_desc       AS [Sync Health],
+    ars.connected_state_desc              AS [Connected],
+    ars.last_connect_error_description    AS [Last Error]
+FROM sys.availability_groups ag
+JOIN sys.dm_hadr_availability_group_states ags
+    ON ag.group_id = ags.group_id
+JOIN sys.availability_replicas ar
+    ON ag.group_id = ar.group_id
+JOIN sys.dm_hadr_availability_replica_states ars
+    ON ar.replica_id = ars.replica_id
+ORDER BY ag.name, ars.role_desc;`,
+out:'One query shows every AG, every replica across all 12 clusters. NOT_HEALTHY or DISCONNECTED status is immediately visible.'},
+
+  {icon:'🔄',title:'Terminated User Login Cleanup',ctx:'Post-termination security sweep across 30 SQL servers',prob:'After HR notifies IT of employee terminations, verify their Windows logins are removed from all SQL Server instances within the SLA.',
+q:`-- Audit: find terminated employee logins still present
+DECLARE @TerminatedLogins TABLE (LoginName SYSNAME);
+INSERT @TerminatedLogins VALUES
+    ('DOMAIN\\john.smith'),
+    ('DOMAIN\\jane.doe'),
+    ('DOMAIN\\bob.johnson');
+
+SELECT
+    @@SERVERNAME        AS [Server],
+    sp.name             AS [Login],
+    sp.type_desc        AS [Login Type],
+    sp.is_disabled      AS [Disabled],
+    sp.create_date      AS [Created],
+    'MUST REMOVE/DISABLE' AS [Action Required]
+FROM sys.server_principals sp
+WHERE sp.name IN (SELECT LoginName FROM @TerminatedLogins)
+  AND sp.type IN ('U','S','G')
+ORDER BY sp.name;`,
+out:'Single query identifies any terminated employee logins still active across all 30 servers — critical for SOX user access review evidence.'},
+
+  {icon:'🗄️',title:'Database Size Inventory',ctx:'Monthly capacity planning for 150+ databases across 20 servers',prob:'Identify the top databases by total size across all servers before the next storage procurement cycle.',
+q:`-- Top 20 databases by total size across all servers
+SELECT TOP 20
+    @@SERVERNAME                                    AS [Server],
+    d.name                                          AS [Database],
+    SUM(mf.size) * 8.0 / 1024                       AS [Total MB],
+    SUM(CASE WHEN mf.type=0 THEN mf.size ELSE 0 END)
+        * 8.0 / 1024                                AS [Data MB],
+    SUM(CASE WHEN mf.type=1 THEN mf.size ELSE 0 END)
+        * 8.0 / 1024                                AS [Log MB],
+    d.recovery_model_desc                          AS [Recovery Model],
+    d.log_reuse_wait_desc                          AS [Log Wait]
+FROM sys.databases d
+INNER JOIN sys.master_files mf ON d.database_id = mf.database_id
+WHERE d.state_desc = 'ONLINE'
+  AND d.name NOT IN ('tempdb')
+GROUP BY d.name, d.recovery_model_desc, d.log_reuse_wait_desc
+ORDER BY [Total MB] DESC;`,
+out:'Consolidated size report from all 20 servers in one grid. Export to Excel to create a capacity trend chart for management.'},
+];
+
+function renderScen(){
+  const s=scens[scen];
+  return `
+<div class="grid3" style="margin-bottom:1rem">
+${scens.map((sc,i)=>`<button class="scenbtn ${scen===i?'on':''}" onclick="scen=${i};renderPage()"><div style="font-size:20px;margin-bottom:4px">${sc.icon}</div><div style="font-size:12px;font-weight:${scen===i?'500':'400'};color:${scen===i?'#0078D4':'var(--color-text-primary)'}">${sc.title}</div></button>`).join('')}
+</div>
+<div class="card">
+<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:1rem">
+<span style="font-size:32px">${s.icon}</span>
+<div><h2 style="margin-bottom:.2rem">${s.title}</h2><p style="font-size:12px">${s.ctx}</p></div>
+</div>
+<div class="ibox warn"><span>🎯</span><div><strong>Problem:</strong> ${s.prob}</div></div>
+${codeBlock(s.q,'sql','CMS Multi-Server Query — '+s.title)}
+<div class="ibox ok"><span>✅</span><div><strong>Outcome:</strong> ${s.out}</div></div>
+</div>`;
+}
+
+// ─────────── POWERSHELL ───────────
+function renderPs(){
+  return `
+<div class="ibox info"><span>ℹ️</span><div><strong>dbatools</strong> is the most powerful PowerShell module for CMS automation. 800+ commands built by the SQL Server community. Install once, use forever.</div></div>
+${codeBlock(`# Install dbatools from PowerShell Gallery (run as administrator)
+Install-Module dbatools -Scope AllUsers -Force
+
+# Verify installation
+Get-Module dbatools -ListAvailable | Select-Object Name, Version
+
+# Import for current session
+Import-Module dbatools`,'ps','One-time Setup — Install dbatools')}
+
+${codeBlock(`# Connect to CMS and retrieve all registered servers
+$cms = "SQL-CMS-01.corp.domain.com"
+
+# Get ALL servers from ALL groups
+$allServers = Get-DbaRegisteredServer -SqlInstance $cms
+$allServers | Select-Object Group, Name, ServerName, Description | Format-Table -AutoSize
+
+# Get servers from a specific group only
+$prodServers = Get-DbaRegisteredServer -SqlInstance $cms -Group "Production"
+
+# Extract just the server names (for piping to other dbatools commands)
+$serverList = $prodServers.ServerName
+Write-Host "Production servers: $($serverList -join ', ')"
+
+# Get a nested group
+$sql22Prod = Get-DbaRegisteredServer -SqlInstance $cms -Group "Production\\SQL2022"
+$sql22Prod | Select-Object Name, ServerName`,'ps','Get Registered Servers from CMS')}
+
+${codeBlock(`# Execute T-SQL across ALL production servers via CMS
+$cms     = "SQL-CMS-01.corp.domain.com"
+$group   = "Production"
+
+# Pull server list from CMS
+$servers = (Get-DbaRegisteredServer -SqlInstance $cms -Group $group).ServerName
+
+# Execute query on all servers in parallel - results auto-tagged with ServerName
+$results = Invoke-DbaQuery -SqlInstance $servers -Query "
+    SELECT @@SERVERNAME AS Server,
+           SERVERPROPERTY('ProductVersion') AS Version,
+           (SELECT COUNT(*) FROM sys.databases WHERE state_desc='ONLINE') AS OnlineDBs,
+           GETDATE() AS QueryTime
+" -EnableException
+
+# Display and export
+$results | Format-Table Server, Version, OnlineDBs -AutoSize
+$results | Export-Csv "C:\\DBA\\Reports\\FleetInventory_$(Get-Date -f yyyyMMdd).csv" -NoTypeInformation
+Write-Host "Report saved to disk." -ForegroundColor Green`,'ps','Run Query Across All CMS Group Servers')}
+
+${codeBlock(`# Bulk-register servers from a CSV file
+# CSV columns: ServerName, FriendlyName, GroupName, Description
+$cms     = "SQL-CMS-01.corp.domain.com"
+$servers = Import-Csv "C:\\DBA\\ServerList.csv"
+
+foreach ($svr in $servers) {
+    Write-Host "Registering $($svr.FriendlyName) in $($svr.GroupName)..." -ForegroundColor Cyan
+
+    Add-DbaRegisteredServer \`
+        -SqlInstance $cms \`
+        -ServerName  $svr.ServerName \`
+        -Name        $svr.FriendlyName \`
+        -Description $svr.Description \`
+        -Group       $svr.GroupName \`
+        -ErrorAction Stop
+
+    Write-Host "  Done." -ForegroundColor Green
+}
+
+Write-Host "Imported $($servers.Count) servers." -ForegroundColor Yellow`,'ps','Bulk-Import Servers from CSV')}
+
+${codeBlock(`# Export CMS structure for DR backup (run regularly via SQL Agent job)
+$cms   = "SQL-CMS-01.corp.domain.com"
+$path  = "C:\\DBA\\Backup\\CMS_$(Get-Date -f yyyyMMdd_HHmm).xml"
+
+Export-DbaRegisteredServer -SqlInstance $cms -Path $path
+Write-Host "CMS backup exported: $path" -ForegroundColor Green
+
+# ─────────────────────────────────────────────────
+# Restore CMS registrations after disaster recovery
+# ─────────────────────────────────────────────────
+$newCms = "SQL-CMS-02.corp.domain.com"   # new CMS after failover
+$xml    = "C:\\DBA\\Backup\\CMS_20260601_0200.xml"
+
+Import-DbaRegisteredServer -SqlInstance $newCms -Path $xml
+Write-Host "CMS registrations restored on $newCms" -ForegroundColor Green`,'ps','Export & Import CMS Registrations (DR Backup)')}`;
+}
+
+// ─────────── BEST PRACTICES ───────────
+function renderBp(){
+  const sections=[
+    ['CMS Server Selection','#0078D4',[
+      [true,'Use a dedicated SQL Server instance for CMS, separate from critical application databases'],
+      [true,'Make CMS highly available via Always On AG — register the AG Listener as the CMS endpoint'],
+      [true,'Back up msdb daily — CMS registrations live there; include in your maintenance plans'],
+      [true,'Use any edition — Express works for CMS with small fleets, but Enterprise is preferred for large environments'],
+      [false,'Do NOT add the CMS server itself to any managed group it controls — SSMS blocks this but it is important to understand why'],
+      [false,'Do NOT depend on a single non-HA CMS for 100+ production servers in a financial-services environment'],
+    ]],
+    ['Security','#E74C3C',[
+      [true,'Use Windows Authentication for CMS connections — it is mandatory for CMS managed server registrations'],
+      [true,'Grant ServerGroupAdministratorRole only to senior DBAs who need to manage the server list'],
+      [true,'Grant ServerGroupReaderRole to monitoring accounts, junior DBAs, and read-only users'],
+      [true,'Enable TDE on the msdb database of the CMS server for encryption at rest compliance'],
+      [true,'For SQL 2022+ CMS hosts, configure Microsoft Entra ID authentication for centralized identity management'],
+      [false,'Do NOT save SQL Authentication passwords in CMS registrations — use Local Server Groups for SQL Auth servers instead'],
+    ]],
+    ['Group Organization','#F5A623',[
+      [true,'Plan the group hierarchy before implementation — restructuring is manual (drag-and-drop in SSMS)'],
+      [true,'Use consistent naming conventions: PROD-SQL2022-USEAST, DEV-SQL2019-EU, etc.'],
+      [true,'Create a Decommissioned group — move servers here instead of deleting (preserves audit trail)'],
+      [true,'Add owner, role, and version info to every server description field — it becomes your DBA runbook'],
+      [false,'Do NOT create more than 4 levels of nesting — the SSMS tree becomes difficult to navigate'],
+      [false,'Do NOT use spaces or special characters in group names — they cause issues in SQLCMD mode'],
+    ]],
+    ['Operations','#27AE60',[
+      [true,'Enable "Add server name to results" in Multiserver Results options — always leave this ON'],
+      [true,'Test multi-server queries on a Development group first before running on all Production servers'],
+      [true,'Schedule a monthly PowerShell job to compare CMS registrations against your CMDB to detect drift'],
+      [true,'Document the CMS server name, AG Listener, and DR procedure in your team runbook/wiki'],
+      [true,'Export CMS registrations weekly via Export-DbaRegisteredServer as an additional backup layer'],
+      [false,'Do NOT run resource-intensive operations (DBCC CHECKDB, index rebuilds) via CMS queries — use SQL Agent jobs instead'],
+    ]],
+    ['High Availability','#9B59B6',[
+      [true,'Run CMS on an Always On AG with automatic failover — register the Listener name, not a specific node'],
+      [true,'Include msdb in your backup strategy with a separate SQL Agent job (not bundled with user databases)'],
+      [true,'Test CMS failover at least twice yearly — connect to the AG Listener after a manual failover'],
+      [true,'Keep an offline XML export of CMS registrations using Export-DbaRegisteredServer monthly'],
+      [false,'Do NOT run the CMS on the same AG that hosts your most critical production database — isolate it'],
+    ]],
+  ];
+  return `
+<div class="grid2">
+${sections.map(([cat,c,items])=>`<div class="card2" style="border-top:3px solid ${c}"><strong style="color:${c};display:block;margin-bottom:.8rem">${cat}</strong>${items.map(([ok,t])=>`<div class="bp-check"><span class="${ok?'bp-y':'bp-n'}">${ok?'✓':'✗'}</span><span style="font-size:13px;color:var(--color-text-secondary)">${t}</span></div>`).join('')}</div>`).join('')}
+</div>
+<div class="card" style="margin-top:.5rem">
+<h2>Quick Reference — CMS Permissions</h2>
+<table style="margin-bottom:0">
+<tr><th>Role</th><th>Database</th><th>What it allows</th></tr>
+<tr><td><code>ServerGroupAdministratorRole</code></td><td>msdb</td><td>Full control — create/delete groups and server registrations</td></tr>
+<tr><td><code>ServerGroupReaderRole</code></td><td>msdb</td><td>Connect to CMS and see the registered server list — read-only</td></tr>
+<tr><td><code>sysadmin</code></td><td>instance-level</td><td>Implicitly granted both roles — sysadmins always see CMS</td></tr>
+</table>
+</div>`;
+}
+
+function renderPage(){
+  // Update nav
+  document.getElementById('nav').innerHTML=tabs.map(t=>`<button class="tab ${cur===t.id?'on':''}" onclick="cur='${t.id}';renderPage()">${t.lbl}</button>`).join('');
+  // Update page
+  let html='';
+  if(cur==='ov') html=renderOv();
+  else if(cur==='arch') html=renderArch();
+  else if(cur==='setup') html=renderSetup();
+  else if(cur==='mq') html=renderMq();
+  else if(cur==='sys') html=renderSys();
+  else if(cur==='scen') html=renderScen();
+  else if(cur==='ps') html=renderPs();
+  else if(cur==='bp') html=renderBp();
+  document.getElementById('pg').innerHTML=html;
+}
+
+renderPage();
+</script>
+</body>
+</html>
