@@ -1,0 +1,83 @@
+1                    
+2                    use master 
+3                    go 
+4                    sp_configure 'show advanced options',1 
+5                    go 
+6                    reconfigure with override 
+7                    go 
+8                    sp_configure 'Database Mail XPs',1 
+9                    --go 
+10                   --sp_configure 'SQL Mail XPs',0 
+11                   go 
+12                   reconfigure 
+13                   go 
+14                    
+15                   -------------------------------------------------------------------------------------------------- 
+16                   -- BEGIN Mail Settings DBAAlerts 
+17                   -------------------------------------------------------------------------------------------------- 
+18                   IF NOT EXISTS(SELECT * FROM msdb.dbo.sysmail_profile WHERE  name = 'DBAAlerts')  
+19                     BEGIN 
+20                       --CREATE Profile [DBAAlerts] 
+21                       EXECUTE msdb.dbo.sysmail_add_profile_sp 
+22                         @profile_name = 'DBAAlerts', 
+23                         @description  = 'SMTP profile'; 
+24                     END --IF EXISTS profile 
+25                      
+26                     IF NOT EXISTS(SELECT * FROM msdb.dbo.sysmail_account WHERE  name = 'SQLDBAChamps') 
+27                     BEGIN 
+28                       --CREATE Account [SQLDBAChamps] 
+29                       EXECUTE msdb.dbo.sysmail_add_account_sp 
+30                       @account_name            = 'SQLDBAChamps', 
+31                       @email_address           = 'praveensqldba12@gmail.com', 
+32                       @display_name            = 'SQL Server Alerts', 
+33                       @replyto_address         = '', 
+34                       @description             = 'Gmail SMTP', 
+35                       @mailserver_name         = 'smtp.gmail.com', 
+36                       @mailserver_type         = 'SMTP', 
+37                       @port                    = '587', 
+38                       @username                = 'praveensqldba12@gmail.com', 
+39                       @password                = 'NotTheRealPassword',  
+40                       @use_default_credentials =  0 , 
+41                       @enable_ssl              =  1 ; 
+42                     END --IF EXISTS  account 
+43                      
+44                   IF NOT EXISTS(SELECT * 
+45                                 FROM msdb.dbo.sysmail_profileaccount pa 
+46                                   INNER JOIN msdb.dbo.sysmail_profile p ON pa.profile_id = p.profile_id 
+47                                   INNER JOIN msdb.dbo.sysmail_account a ON pa.account_id = a.account_id   
+48                                 WHERE p.name = 'DBAAlerts' 
+49                                   AND a.name = 'SQLDBAChamps')  
+50                     BEGIN 
+51                       -- Associate Account [SQLDBAChamps] to Profile [DBAAlerts] 
+52                       EXECUTE msdb.dbo.sysmail_add_profileaccount_sp 
+53                         @profile_name = 'DBAAlerts', 
+54                         @account_name = 'SQLDBAChamps', 
+55                         @sequence_number = 1 ; 
+56                     END  
+57                   --IF EXISTS associate accounts to profiles 
+58                   --------------------------------------------------------------------------------------------------- 
+59                   -- Drop Settings For DBAAlerts 
+60                   -------------------------------------------------------------------------------------------------- 
+61                   /* 
+62                   IF EXISTS(SELECT * 
+63                               FROM msdb.dbo.sysmail_profileaccount pa 
+64                                 INNER JOIN msdb.dbo.sysmail_profile p ON pa.profile_id = p.profile_id 
+65                                 INNER JOIN msdb.dbo.sysmail_account a ON pa.account_id = a.account_id   
+66                               WHERE p.name = 'DBAAlerts' 
+67                                 AND a.name = 'SQLDBAChamps') 
+68                     BEGIN 
+69                       EXECUTE msdb.dbo.sysmail_delete_profileaccount_sp @profile_name = 'DBAAlerts',@account_name = 'SQLDBAChamps' 
+70                     END  
+71                   IF EXISTS(SELECT * FROM msdb.dbo.sysmail_account WHERE  name = 'SQLDBAChamps') 
+72                     BEGIN 
+73                       EXECUTE msdb.dbo.sysmail_delete_account_sp @account_name = 'SQLDBAChamps' 
+74                     END 
+75                   IF EXISTS(SELECT * FROM msdb.dbo.sysmail_profile WHERE  name = 'DBAAlerts')  
+76                     BEGIN 
+77                       EXECUTE msdb.dbo.sysmail_delete_profile_sp @profile_name = 'DBAAlerts' 
+78                     END 
+79                   */ 
+80                     
+
+
+Completion time: 2026-06-29T18:03:39.1566674-05:00
