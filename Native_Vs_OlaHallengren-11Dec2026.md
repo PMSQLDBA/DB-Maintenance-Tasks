@@ -150,10 +150,10 @@ The actual operation also depends on index eligibility, SQL Server edition, and 
 **Microsoft documentation**
 
 - [Use the Maintenance Plan Wizard](https://learn.microsoft.com/en-us/sql/relational-databases/maintenance-plans/use-the-maintenance-plan-wizard)
-- [SQL Server Maintenance Plans](https://learn.microsoft.com/en-au/SQL/relational-databases/maintenance-plans/maintenance-plans?view=sql-server-ver15\&utm_source=chatgpt.com)
+- [SQL Server Maintenance Plans](https://learn.microsoft.com/en-au/SQL/relational-databases/maintenance-plans/maintenance-plans?view=sql-server-ver15\)
 
   **Ola Hallengren**
-- [SQL Server Maintenance Solution](https://ola.hallengren.com/?viewClass=Print\&utm_source=chatgpt.com)
+- [SQL Server Maintenance Solution](https://ola.hallengren.com/)
 - [Download Maintenance Solution](https://ola.hallengren.com/downloads.html)
 - [Frequently Asked Questions](https://ola.hallengren.com/frequently-asked-questions.html)
 - [Version History](https://ola.hallengren.com/versions.html)
